@@ -1,0 +1,283 @@
+/* Variables CSS para manejo de colores */
+:root {
+    --color-primary: #0A192F; /* Azul oscuro - Fondo de seguridad */
+    --color-secondary: #00ADB5; /* Teal - Acento moderno */
+    --color-accent: #FFD700; /* Amarillo/Dorado - CTA llamativo */
+    --color-text-light: #EEEEEE; /* Texto claro */
+    --color-card-bg: #1F2937; /* Gris oscuro para tarjetas */
+}
+
+/* Estilos Globales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--color-text-light);
+    margin-bottom: 0.5em;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 2em;
+    color: var(--color-secondary);
+}
+
+section {
+    padding: 60px 5%;
+    min-height: 70vh;
+}
+
+/* 1. Header (Fijo y Profesional) */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: rgba(10, 25, 47, 0.95); /* Semi-transparente */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo-text {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--color-accent); /* Destacar el nombre */
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    margin-left: 25px;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--color-secondary);
+}
+
+.cta-btn-header {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.cta-btn-header:hover {
+    background-color: #00E4EC;
+    transform: scale(1.05);
+}
+
+
+/* 2. Hero Section (Llamativa) */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 100px;
+}
+
+.hero-content {
+    max-width: 55%;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    line-height: 1.2;
+}
+
+.slogan-text {
+    color: var(--color-accent);
+    font-size: 1.5em;
+    margin: 15px 0;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+}
+
+.hero-image {
+    max-width: 40%;
+    /* Aquí se debe colocar el logo del escudo grande */
+}
+
+/* Animación Pulse (para CTA) */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+
+/* 3. Sección de Servicios Clave (Grid para modularidad) */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 5px solid var(--color-secondary); /* Borde de acento */
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+}
+
+.icon-large {
+    font-size: 3em;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+}
+
+
+/* 4. Sección de Valores (3 Columnas) */
+.values-section {
+    text-align: center;
+    background-color: #0e1d37;
+    padding: 80px 5%;
+}
+
+.value-item {
+    display: inline-block;
+    width: 30%;
+    margin: 0 1.5%;
+    vertical-align: top;
+    padding: 20px;
+}
+
+.value-item i {
+    font-size: 2.5em;
+    color: var(--color-accent);
+    margin-bottom: 10px;
+}
+
+
+/* 5. Sección de Contacto */
+.contact-section {
+    text-align: center;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.contact-grid form, .contact-info {
+    max-width: 450px;
+    width: 100%;
+    padding: 30px;
+    background-color: var(--color-card-bg);
+    border-radius: 10px;
+    text-align: left;
+}
+
+.contact-grid input, .contact-grid textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #334155;
+    background-color: #2D3748;
+    color: var(--color-text-light);
+    border-radius: 5px;
+}
+
+.contact-info h3 {
+    color: var(--color-secondary);
+    margin-bottom: 20px;
+}
+
+.contact-info p i {
+    color: var(--color-accent);
+    margin-right: 10px;
+}
+
+/* Footer y WhatsApp Flotante */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #071324;
+    color: #64FFDA;
+    font-size: 0.9em;
+}
+
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+}
+
+/* Media Queries para Responsividad (Móviles) */
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    .hero { flex-direction: column; text-align: center; }
+    .hero-content, .hero-image { max-width: 100%; }
+    .hero-content h1 { font-size: 2.5em; }
+    .contact-grid { flex-direction: column; }
+    .value-item { width: 90%; margin: 20px auto; }
+}
